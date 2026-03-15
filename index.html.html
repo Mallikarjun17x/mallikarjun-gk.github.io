@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mallikarjun Goud Kandhada — Network Security Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#020408;
+  --deep:#060d10;
+  --panel:#0a1520;
+  --panel2:#0d1e2d;
+  --cyan:#00f5ff;
+  --cyan2:#00bcd4;
+  --cyan-dim:rgba(0,245,255,0.08);
+  --cyan-glow:rgba(0,245,255,0.15);
+  --green:#00ff88;
+  --green2:#00c864;
+  --amber:#ffb300;
+  --red:#ff3860;
+  --text:#e0f0ff;
+  --text2:#7aaabf;
+  --text3:#3a5a6a;
+  --border:rgba(0,245,255,0.12);
+  --border2:rgba(0,245,255,0.25);
+  --mono:'Share Tech Mono',monospace;
+  --head:'Orbitron',sans-serif;
+  --body:'Rajdhani',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--black);color:var(--text);overflow-x:hidden;cursor:none}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{position:fixed;width:12px;height:12px;border:1.5px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:0.5px solid rgba(0,245,255,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s,width 0.2s,height 0.2s;mix-blend-mode:screen}
+body:hover #cursor{opacity:1}
+
+/* ── PRELOADER / INTRO VIDEO ── */
+#preloader{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+#preloader.done{opacity:0;visibility:hidden}
+.pl-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:gridMove 8s linear infinite;
+}
+@keyframes gridMove{from{background-position:0 0}to{background-position:40px 40px}}
+
+.pl-scanner{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:scan 2.5s ease-in-out infinite;
+  box-shadow:0 0 20px var(--cyan),0 0 40px var(--cyan);
+}
+@keyframes scan{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+
+.pl-avatar-wrap{
+  position:relative;width:180px;height:180px;margin-bottom:2.5rem;
+  animation:avatarPulse 0.6s ease forwards;
+}
+@keyframes avatarPulse{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+
+.pl-ring{
+  position:absolute;inset:-20px;
+  border-radius:50%;
+  border:1px solid rgba(0,245,255,0.2);
+  animation:spinRing 8s linear infinite;
+}
+.pl-ring2{
+  position:absolute;inset:-35px;
+  border-radius:50%;
+  border:0.5px dashed rgba(0,245,255,0.1);
+  animation:spinRing 12s linear infinite reverse;
+}
+@keyframes spinRing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.pl-ring-dot{
+  position:absolute;top:-2px;left:50%;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  transform:translateX(-50%);
+  box-shadow:0 0 10px var(--cyan);
+}
+
+.pl-avatar{
+  width:180px;height:180px;border-radius:50%;
+  background:linear-gradient(135deg,var(--panel2),var(--panel));
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.pl-avatar-svg{width:100%;height:100%}
+.pl-avatar::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,245,255,0.1) 0%,transparent 60%);
+}
+
+.pl-name{
+  font-family:var(--head);font-size:1.8rem;font-weight:700;
+  color:var(--cyan);letter-spacing:0.15em;
+  text-shadow:0 0 20px var(--cyan),0 0 40px rgba(0,245,255,0.3);
+  animation:textGlow 0.8s 0.3s ease both;
+  text-align:center;margin-bottom:0.3rem;
+}
+.pl-title{
+  font-family:var(--mono);font-size:0.75rem;color:var(--text2);
+  letter-spacing:0.2em;text-transform:uppercase;
+  animation:textGlow 0.8s 0.5s ease both;text-align:center;margin-bottom:2rem;
+}
+@keyframes textGlow{from{opacity:0;letter-spacing:0.5em}to{opacity:1;letter-spacing:0.2em}}
+
+.pl-progress-wrap{width:300px;margin-bottom:1rem}
+.pl-progress-label{
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:0.65rem;color:var(--text3);
+  letter-spacing:0.1em;margin-bottom:6px;
+}
+.pl-bar{
+  height:2px;background:var(--panel2);border-radius:1px;overflow:hidden;
+  border:0.5px solid var(--border);
+}
+.pl-fill{
+  height:100%;width:0%;background:linear-gradient(90deg,var(--cyan2),var(--cyan));
+  border-radius:1px;transition:width 0.1s linear;
+  box-shadow:0 0 8px var(--cyan);
+}
+.pl-status{
+  font-family:var(--mono);font-size:0.6rem;color:var(--green);
+  letter-spacing:0.15em;text-align:center;height:1rem;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(2,4,8,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--head);font-size:1rem;font-weight:900;
+  color:var(--cyan);letter-spacing:0.2em;
+  text-shadow:0 0 10px var(--cyan);
+}
+.nav-links{list-style:none;display:flex;gap:2.5rem}
+.nav-links a{
+  font-family:var(--mono);font-size:0.65rem;color:var(--text2);
+  text-decoration:none;letter-spacing:0.15em;text-transform:uppercase;
+  transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--cyan);transform:scaleX(0);transition:transform 0.2s;
+  box-shadow:0 0 6px var(--cyan);
+}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-status{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:0.6rem;color:var(--green);
+  letter-spacing:0.1em;
+}
+.nav-status::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--green);animation:blink 1.5s infinite;
+  box-shadow:0 0 8px var(--green);
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 3rem 4rem;position:relative;overflow:hidden;
+}
+
+/* Animated BG */
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.hero-radial{
+  position:absolute;top:50%;left:55%;transform:translate(-50%,-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,245,255,0.06) 0%,transparent 65%);
+}
+.particles{position:absolute;inset:0}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--cyan);opacity:0;
+  animation:float var(--dur,8s) var(--delay,0s) linear infinite;
+}
+@keyframes float{
+  0%{transform:translate(var(--sx),100vh);opacity:0}
+  10%{opacity:0.6}
+  90%{opacity:0.3}
+  100%{transform:translate(var(--ex),-100px);opacity:0}
+}
+
+/* Hexagon grid decoration */
+.hex-grid{position:absolute;right:-100px;top:50%;transform:translateY(-50%);opacity:0.07}
+
+.hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center}
+
+.hero-left{}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.65rem;color:var(--green);
+  letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:slideIn 0.7s 0.2s ease forwards;
+}
+.hero-eyebrow::before{content:'//';color:var(--text3)}
+.hero-eyebrow-bar{
+  flex:1;max-width:60px;height:1px;
+  background:linear-gradient(90deg,var(--green),transparent);
+}
+
+.hero-name{
+  font-family:var(--head);
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:900;line-height:1;
+  letter-spacing:0.05em;
+  color:var(--text);
+  margin-bottom:0.2rem;
+  opacity:0;animation:slideIn 0.7s 0.3s ease forwards;
+}
+.hero-name .hl{
+  color:var(--cyan);
+  text-shadow:0 0 20px var(--cyan),0 0 60px rgba(0,245,255,0.3);
+}
+
+.hero-title-line{
+  font-family:var(--head);font-size:clamp(1rem,2vw,1.4rem);
+  font-weight:400;color:var(--text3);letter-spacing:0.2em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+  opacity:0;animation:slideIn 0.7s 0.4s ease forwards;
+}
+
+.hero-typing{
+  font-family:var(--mono);font-size:0.85rem;color:var(--cyan2);
+  min-height:1.4rem;margin-bottom:2rem;letter-spacing:0.05em;
+  opacity:0;animation:slideIn 0.7s 0.5s ease forwards;
+}
+.cursor-blink{animation:cursorBlink 1s infinite;color:var(--cyan)}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-stats{
+  display:flex;gap:2rem;margin-bottom:2.5rem;
+  opacity:0;animation:slideIn 0.7s 0.6s ease forwards;
+}
+.hstat{text-align:center;padding:1rem 1.2rem;background:var(--panel);border:0.5px solid var(--border);border-radius:8px;position:relative;overflow:hidden}
+.hstat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--cyan-dim),transparent);opacity:0.5}
+.hstat-n{font-family:var(--head);font-size:2rem;font-weight:900;color:var(--cyan);line-height:1;text-shadow:0 0 15px var(--cyan)}
+.hstat-n span{font-size:1.2rem;color:var(--green)}
+.hstat-l{font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-top:4px}
+
+.hero-btns{
+  display:flex;gap:1rem;
+  opacity:0;animation:slideIn 0.7s 0.7s ease forwards;
+}
+.btn-cyber{
+  position:relative;padding:0.9rem 2rem;
+  font-family:var(--head);font-size:0.65rem;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.2s;clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);
+}
+.btn-cyber.primary{background:var(--cyan);color:var(--black)}
+.btn-cyber.primary:hover{background:var(--green);box-shadow:0 0 20px var(--green)}
+.btn-cyber.secondary{background:transparent;color:var(--cyan);border:1px solid var(--border2)}
+.btn-cyber.secondary:hover{background:var(--cyan-dim);box-shadow:0 0 20px var(--cyan-dim)}
+
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+
+/* HERO RIGHT - Animated security panel */
+.hero-right{
+  opacity:0;animation:slideIn 0.8s 0.5s ease forwards;
+  position:relative;
+}
+.security-panel{
+  background:var(--panel);border:0.5px solid var(--border2);border-radius:12px;
+  padding:1.5rem;position:relative;overflow:hidden;
+}
+.security-panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+.sp-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:1.2rem;
+  font-family:var(--mono);font-size:0.6rem;color:var(--text3);letter-spacing:0.15em;
+}
+.sp-dot{width:8px;height:8px;border-radius:50%}
+.sp-dot.red{background:#ff5f57}
+.sp-dot.yellow{background:#febc2e}
+.sp-dot.green{background:#28c840}
+.sp-title{color:var(--text2);margin-left:8px}
+
+/* AVATAR in panel */
+.avatar-section{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:0.5px solid var(--border)}
+.avatar-frame{
+  position:relative;width:80px;height:80px;flex-shrink:0;
+}
+.avatar-img{
+  width:80px;height:80px;border-radius:8px;
+  background:linear-gradient(135deg,#0d2035,#1a3a50);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.avatar-scan{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(0,245,255,0.8),transparent);
+  animation:avatarScan 2s ease-in-out infinite;
+}
+@keyframes avatarScan{0%{top:0}100%{top:100%}}
+.avatar-corner{position:absolute;width:10px;height:10px;border-color:var(--cyan);border-style:solid}
+.avatar-corner.tl{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.avatar-corner.tr{top:-1px;right:-1px;border-width:2px 2px 0 0}
+.avatar-corner.bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+.avatar-corner.br{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+
+.avatar-info{}
+.av-name{font-family:var(--head);font-size:0.85rem;font-weight:700;color:var(--cyan);margin-bottom:2px}
+.av-role{font-family:var(--mono);font-size:0.6rem;color:var(--text2);margin-bottom:6px}
+.av-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;background:rgba(0,255,136,0.1);border:0.5px solid rgba(0,255,136,0.3);border-radius:3px;font-family:var(--mono);font-size:0.55rem;color:var(--green)}
+.av-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+
+/* Terminal style log */
+.sp-terminal{
+  background:rgba(0,0,0,0.4);border:0.5px solid var(--border);border-radius:6px;
+  padding:0.8rem;font-family:var(--mono);font-size:0.6rem;color:var(--text2);
+  line-height:1.8;margin-bottom:1rem;min-height:130px;overflow:hidden;
+}
+.term-line{display:flex;gap:8px;opacity:0;animation:termFade 0.3s ease forwards}
+.term-line.green .term-val{color:var(--green)}
+.term-line.cyan .term-val{color:var(--cyan)}
+.term-line.amber .term-val{color:var(--amber)}
+.term-line.red .term-val{color:var(--red)}
+.term-prompt{color:var(--text3)}
+.term-key{color:var(--text3)}
+.term-val{}
+@keyframes termFade{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}
+
+/* Threat meter */
+.threat-meters{display:flex;flex-direction:column;gap:8px}
+.threat-row{display:flex;align-items:center;gap:8px}
+.threat-label{font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:0.1em;width:80px;flex-shrink:0}
+.threat-bar{flex:1;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden;border:0.5px solid var(--border)}
+.threat-fill{height:100%;border-radius:2px;animation:fillUp 2s ease forwards}
+@keyframes fillUp{from{width:0%}to{width:var(--w)}}
+.threat-fill.green{background:linear-gradient(90deg,var(--green2),var(--green));box-shadow:0 0 6px var(--green)}
+.threat-fill.cyan{background:linear-gradient(90deg,var(--cyan2),var(--cyan));box-shadow:0 0 6px var(--cyan)}
+.threat-fill.amber{background:linear-gradient(90deg,#e65100,var(--amber));box-shadow:0 0 6px var(--amber)}
+.threat-val{font-family:var(--mono);font-size:0.55rem;color:var(--text2);width:28px;text-align:right}
+
+/* ── SECTION COMMONS ── */
+.section-wrap{padding:6rem 3rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.section-tag{
+  font-family:var(--mono);font-size:0.6rem;color:var(--cyan);
+  letter-spacing:0.25em;text-transform:uppercase;margin-bottom:0.5rem;
+  display:flex;align-items:center;gap:10px;
+}
+.section-tag::before{content:'<';color:var(--text3)}
+.section-tag::after{content:'/>'; color:var(--text3)}
+.section-h{
+  font-family:var(--head);font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;color:var(--text);letter-spacing:0.05em;margin-bottom:3rem;
+  line-height:1.1;
+}
+.section-h .hl{color:var(--cyan);text-shadow:0 0 20px var(--cyan)}
+
+/* ── DIVIDER ── */
+.divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);
+  margin:0 3rem;
+}
+
+/* ── SKILLS ── */
+#skills-section{background:var(--deep)}
+.skills-hex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.skill-hex{
+  background:var(--panel);padding:2rem;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.skill-hex:hover{background:var(--panel2)}
+.skill-hex::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,var(--cyan-dim) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.skill-hex:hover::before{opacity:1}
+.sh-icon{
+  width:48px;height:48px;border-radius:10px;
+  background:var(--cyan-dim);border:0.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;position:relative;
+}
+.sh-icon svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sh-icon::after{
+  content:'';position:absolute;inset:0;border-radius:10px;
+  box-shadow:0 0 15px var(--cyan-dim);
+}
+.sh-cat{font-family:var(--mono);font-size:0.6rem;color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.6rem}
+.sh-tags{display:flex;flex-wrap:wrap;gap:5px}
+.stag{
+  padding:3px 9px;border-radius:3px;
+  background:rgba(0,245,255,0.05);border:0.5px solid var(--border);
+  font-family:var(--mono);font-size:0.6rem;color:var(--text2);
+  transition:background 0.2s,color 0.2s;
+}
+.stag:hover{background:var(--cyan-dim);color:var(--cyan)}
+
+/* ── EXPERIENCE ── */
+.exp-timeline{position:relative;padding-left:2rem}
+.exp-timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,var(--cyan),transparent);
+}
+.exp-node{
+  position:relative;margin-bottom:1.5rem;
+  opacity:0;transform:translateX(-20px);transition:opacity 0.5s,transform 0.5s;
+}
+.exp-node.vis{opacity:1;transform:translateX(0)}
+.exp-node::before{
+  content:'';position:absolute;left:-2.4rem;top:1.8rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);border:2px solid var(--black);
+  box-shadow:0 0 10px var(--cyan),0 0 20px rgba(0,245,255,0.4);
+}
+.exp-card{
+  background:var(--panel);border:0.5px solid var(--border);border-radius:10px;
+  overflow:hidden;transition:border-color 0.2s;
+}
+.exp-card:hover{border-color:var(--border2)}
+.exp-card-top{
+  display:grid;grid-template-columns:1fr auto;gap:1rem;
+  padding:1.5rem 1.8rem;align-items:start;cursor:pointer;
+}
+.exp-role{font-family:var(--head);font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:0.05em}
+.exp-company{font-family:var(--mono);font-size:0.65rem;color:var(--cyan);letter-spacing:0.12em}
+.exp-badge{
+  padding:5px 14px;border-radius:3px;
+  background:var(--cyan-dim);border:0.5px solid var(--border2);
+  font-family:var(--mono);font-size:0.6rem;color:var(--cyan);
+  white-space:nowrap;letter-spacing:0.08em;
+}
+.exp-expand{margin-top:6px;font-family:var(--mono);font-size:0.65rem;color:var(--text3);text-align:right;cursor:pointer;transition:color 0.2s}
+.exp-expand:hover{color:var(--cyan)}
+.exp-details{display:none;padding:0 1.8rem 1.5rem;border-top:0.5px solid var(--border)}
+.exp-details.open{display:block}
+.exp-details ul{list-style:none;display:flex;flex-direction:column;gap:7px;padding-top:1rem}
+.exp-details li{
+  font-size:0.85rem;color:var(--text2);line-height:1.7;
+  padding-left:1.2rem;position:relative;font-weight:300;
+}
+.exp-details li::before{content:'▸';position:absolute;left:0;color:var(--cyan2);font-size:0.7rem;top:3px}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.proj-tile{
+  background:var(--panel);padding:2rem;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+  cursor:pointer;
+}
+.proj-tile:hover{background:var(--panel2)}
+.proj-tile::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  transform:scaleX(0);transition:transform 0.3s;
+}
+.proj-tile:hover::after{transform:scaleX(1)}
+.proj-n{
+  font-family:var(--head);font-size:3rem;font-weight:900;
+  color:rgba(0,245,255,0.06);position:absolute;top:1rem;right:1rem;
+  line-height:1;
+}
+.proj-badge{
+  display:inline-block;padding:3px 10px;border-radius:3px;
+  background:rgba(255,179,0,0.1);border:0.5px solid rgba(255,179,0,0.3);
+  font-family:var(--mono);font-size:0.55rem;color:var(--amber);
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.7rem;
+}
+.proj-title{font-family:var(--head);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.5rem;line-height:1.3;letter-spacing:0.05em}
+.proj-desc{font-size:0.8rem;color:var(--text3);line-height:1.7;font-weight:300}
+
+/* ── CERTS ── */
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.cert-card{
+  background:var(--panel);border:0.5px solid var(--border);border-radius:10px;
+  padding:1.5rem;text-align:center;
+  transition:border-color 0.2s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.cert-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.cert-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.cert-card:hover::before{opacity:1}
+.cert-logo{
+  width:56px;height:56px;border-radius:12px;
+  background:var(--cyan-dim);border:0.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;
+}
+.cert-logo svg{width:28px;height:28px;stroke:var(--cyan);fill:none;stroke-width:1.5}
+.cert-name{font-family:var(--head);font-size:0.75rem;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:0.08em}
+.cert-org{font-family:var(--mono);font-size:0.6rem;color:var(--text3);letter-spacing:0.08em}
+
+/* ── CONTACT ── */
+#contact-section{
+  padding:6rem 3rem;text-align:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+#contact-section::before{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:600px;height:300px;
+  background:radial-gradient(ellipse,rgba(0,245,255,0.05) 0%,transparent 70%);
+}
+.contact-h{
+  font-family:var(--head);font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:900;color:var(--text);letter-spacing:0.1em;margin-bottom:1rem;
+}
+.contact-h .hl{color:var(--cyan);text-shadow:0 0 30px var(--cyan)}
+.contact-sub{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.15em;margin-bottom:3rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.clink{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0.9rem 1.8rem;
+  background:var(--panel);border:0.5px solid var(--border2);border-radius:6px;
+  color:var(--text2);text-decoration:none;
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;
+  transition:all 0.2s;
+}
+.clink:hover{color:var(--cyan);border-color:var(--cyan);background:var(--cyan-dim);box-shadow:0 0 20px var(--cyan-dim)}
+.clink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ── FOOTER ── */
+footer{
+  border-top:0.5px solid var(--border);
+  padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-logo{font-family:var(--head);font-size:0.8rem;color:var(--cyan);letter-spacing:0.2em;text-shadow:0 0 8px var(--cyan)}
+.footer-txt{font-family:var(--mono);font-size:0.6rem;color:var(--text3);letter-spacing:0.1em}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ── SECURITY ICONS floating ── */
+.float-icon{
+  position:absolute;opacity:0.04;pointer-events:none;
+  animation:floatIcon var(--dur,20s) var(--delay,0s) ease-in-out infinite alternate;
+}
+@keyframes floatIcon{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(var(--tx,20px),var(--ty,-20px)) rotate(var(--rot,10deg))}}
+
+/* Responsive */
+@media(max-width:1000px){
+  .hero-content{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .skills-hex-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav{padding:1rem}
+  .nav-links{display:none}
+  .section-wrap,.divider{padding-left:1.5rem;padding-right:1.5rem}
+  #hero{padding:6rem 1.5rem 3rem}
+  .skills-hex-grid,.proj-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:1rem;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ████████████ PRELOADER INTRO ████████████ -->
+<div id="preloader">
+  <div class="pl-grid"></div>
+  <div class="pl-scanner"></div>
+
+  <div class="pl-avatar-wrap">
+    <div class="pl-ring"><div class="pl-ring-dot"></div></div>
+    <div class="pl-ring2"></div>
+    <div class="pl-avatar">
+      <!-- Animated Security Engineer SVG Avatar -->
+      <svg class="pl-avatar-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="faceGrad" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#1a3a50"/>
+            <stop offset="100%" stop-color="#0a1520"/>
+          </radialGradient>
+          <radialGradient id="skinGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#c8956a"/>
+            <stop offset="100%" stop-color="#a0724a"/>
+          </radialGradient>
+          <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0d2035"/>
+            <stop offset="100%" stop-color="#061018"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Background -->
+        <circle cx="90" cy="90" r="90" fill="#0a1520"/>
+
+        <!-- Shirt/Body -->
+        <ellipse cx="90" cy="155" rx="55" ry="40" fill="url(#shirtGrad)"/>
+        <rect x="60" y="120" width="60" height="50" rx="8" fill="url(#shirtGrad)"/>
+
+        <!-- Neck -->
+        <rect x="80" y="108" width="20" height="18" rx="4" fill="#c8956a"/>
+
+        <!-- Head -->
+        <ellipse cx="90" cy="85" rx="35" ry="38" fill="url(#skinGrad)"/>
+
+        <!-- Hair -->
+        <ellipse cx="90" cy="55" rx="35" ry="20" fill="#1a0c00"/>
+        <rect x="55" y="50" width="70" height="25" rx="5" fill="#1a0c00"/>
+        <!-- Hair strands -->
+        <path d="M55 58 Q60 48 65 55" stroke="#2a1500" stroke-width="2" fill="none"/>
+        <path d="M120 65 Q125 52 115 60" stroke="#2a1500" stroke-width="2" fill="none"/>
+
+        <!-- Eyebrows -->
+        <path d="M70 75 Q78 72 86 74" stroke="#2a1500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M94 74 Q102 72 110 75" stroke="#2a1500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Eyes -->
+        <ellipse cx="80" cy="82" rx="7" ry="6" fill="#fff"/>
+        <ellipse cx="100" cy="82" rx="7" ry="6" fill="#fff"/>
+        <ellipse cx="80" cy="82" rx="5" ry="5" fill="#3d2010"/>
+        <ellipse cx="100" cy="82" rx="5" ry="5" fill="#3d2010"/>
+        <circle cx="80" cy="82" r="3" fill="#1a0800"/>
+        <circle cx="100" cy="82" r="3" fill="#1a0800"/>
+        <circle cx="82" cy="80" r="1.5" fill="white"/>
+        <circle cx="102" cy="80" r="1.5" fill="white"/>
+
+        <!-- Nose -->
+        <path d="M88 88 Q90 95 92 88" stroke="#a0724a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Mouth - slight smile -->
+        <path d="M82 100 Q90 106 98 100" stroke="#8a5a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <!-- Ear -->
+        <ellipse cx="55" cy="88" rx="5" ry="7" fill="#b8855a"/>
+        <ellipse cx="125" cy="88" rx="5" ry="7" fill="#b8855a"/>
+
+        <!-- Tech glasses overlay (cyber look) -->
+        <rect x="62" y="77" width="22" height="12" rx="4" fill="none" stroke="rgba(0,245,255,0.6)" stroke-width="1.5"/>
+        <rect x="88" y="77" width="22" height="12" rx="4" fill="none" stroke="rgba(0,245,255,0.6)" stroke-width="1.5"/>
+        <line x1="84" y1="83" x2="88" y2="83" stroke="rgba(0,245,255,0.6)" stroke-width="1.5"/>
+        <!-- Lens tint -->
+        <rect x="62" y="77" width="22" height="12" rx="4" fill="rgba(0,200,255,0.1)"/>
+        <rect x="88" y="77" width="22" height="12" rx="4" fill="rgba(0,200,255,0.1)"/>
+
+        <!-- Shirt collar -->
+        <path d="M74 122 L90 135 L106 122 L100 118 L90 128 L80 118 Z" fill="#061018"/>
+
+        <!-- Tie/Badge -->
+        <rect x="84" y="130" width="12" height="18" rx="2" fill="rgba(0,245,255,0.15)" stroke="rgba(0,245,255,0.4)" stroke-width="0.5"/>
+        <text x="90" y="142" font-family="monospace" font-size="5" fill="#00f5ff" text-anchor="middle">SEC</text>
+
+        <!-- Glow overlay -->
+        <circle cx="90" cy="90" r="89" fill="none" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+      </svg>
+
+      <div class="avatar-scan"></div>
+    </div>
+  </div>
+
+  <div class="pl-name">MALLIKARJUN G. KANDHADA</div>
+  <div class="pl-title">Network Security Engineer · Initializing...</div>
+
+  <div class="pl-progress-wrap">
+    <div class="pl-progress-label">
+      <span>SYSTEM BOOT</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="pl-bar"><div class="pl-fill" id="pFill"></div></div>
+  </div>
+  <div class="pl-status" id="plStatus">// Establishing secure connection...</div>
+</div>
+
+<!-- ████████████ NAV ████████████ -->
+<nav id="mainNav" style="opacity:0">
+  <div class="nav-logo">MK.SEC</div>
+  <ul class="nav-links">
+    <li><a href="#about-section">About</a></li>
+    <li><a href="#skills-section">Skills</a></li>
+    <li><a href="#exp-section">Experience</a></li>
+    <li><a href="#proj-section">Projects</a></li>
+    <li><a href="#contact-section">Contact</a></li>
+  </ul>
+  <div class="nav-status">SECURE CONNECTION</div>
+</nav>
+
+<!-- ████████████ HERO ████████████ -->
+<div id="hero" style="opacity:0">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-radial"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Floating security logos (SVG icons) -->
+    <div class="float-icon" style="top:10%;left:5%;--dur:18s;--delay:0s;--tx:30px;--ty:-20px;--rot:15deg">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="float-icon" style="top:70%;left:2%;--dur:22s;--delay:3s;--tx:-20px;--ty:30px;--rot:-10deg">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="1"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="float-icon" style="top:20%;right:5%;--dur:25s;--delay:5s;--tx:10px;--ty:40px;--rot:20deg">
+      <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    </div>
+    <div class="float-icon" style="bottom:15%;right:8%;--dur:20s;--delay:2s;--tx:-30px;--ty:-15px;--rot:-15deg">
+      <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#ffb300" stroke-width="0.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div class="float-icon" style="top:50%;left:45%;--dur:30s;--delay:8s;--tx:20px;--ty:-30px;--rot:5deg;opacity:0.02">
+      <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="0.5"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Network Security Engineer<div class="hero-eyebrow-bar"></div></div>
+      <h1 class="hero-name">MALLIKARJUN<br><span class="hl">GOUD KANDHADA</span></h1>
+      <div class="hero-title-line">Firewall · Cloud · SD-WAN · Zero Trust</div>
+      <div class="hero-typing"><span id="typeText"></span><span class="cursor-blink">|</span></div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n">5<span>+</span></div><div class="hstat-l">Years</div></div>
+        <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Enterprises</div></div>
+        <div class="hstat"><div class="hstat-n">30<span>%</span></div><div class="hstat-l">WAN Gain</div></div>
+        <div class="hstat"><div class="hstat-n">2</div><div class="hstat-l">Certs</div></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#exp-section" class="btn-cyber primary">View Experience</a>
+        <a href="#contact-section" class="btn-cyber secondary">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="security-panel">
+        <div class="sp-header">
+          <div class="sp-dot red"></div><div class="sp-dot yellow"></div><div class="sp-dot green"></div>
+          <div class="sp-title">SECURITY_PROFILE.EXE</div>
+        </div>
+
+        <!-- Avatar -->
+        <div class="avatar-section">
+          <div class="avatar-frame">
+            <div class="avatar-img">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="40" fill="#0a1520"/>
+                <ellipse cx="40" cy="60" rx="24" ry="18" fill="#0d2035"/>
+                <rect x="28" y="48" width="24" height="22" rx="4" fill="#0d2035"/>
+                <rect x="33" y="44" width="14" height="10" rx="3" fill="#c8956a"/>
+                <ellipse cx="40" cy="34" rx="16" ry="18" fill="#c8956a"/>
+                <ellipse cx="40" cy="20" rx="16" ry="9" fill="#1a0c00"/>
+                <rect x="24" y="17" width="32" height="12" rx="4" fill="#1a0c00"/>
+                <ellipse cx="32" cy="34" rx="4" ry="3.5" fill="#fff"/>
+                <ellipse cx="48" cy="34" rx="4" ry="3.5" fill="#fff"/>
+                <circle cx="32" cy="34" r="2.5" fill="#1a0800"/>
+                <circle cx="48" cy="34" r="2.5" fill="#1a0800"/>
+                <circle cx="33" cy="33" r="1" fill="white"/>
+                <circle cx="49" cy="33" r="1" fill="white"/>
+                <path d="M36 41 Q40 44 44 41" stroke="#8a5a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <rect x="26" y="30" width="12" height="7" rx="3" fill="none" stroke="rgba(0,245,255,0.7)" stroke-width="1"/>
+                <rect x="42" y="30" width="12" height="7" rx="3" fill="none" stroke="rgba(0,245,255,0.7)" stroke-width="1"/>
+                <line x1="38" y1="33.5" x2="42" y2="33.5" stroke="rgba(0,245,255,0.7)" stroke-width="1"/>
+                <rect x="26" y="30" width="12" height="7" rx="3" fill="rgba(0,200,255,0.1)"/>
+                <rect x="42" y="30" width="12" height="7" rx="3" fill="rgba(0,200,255,0.1)"/>
+              </svg>
+              <div class="avatar-scan"></div>
+            </div>
+            <div class="avatar-corner tl"></div>
+            <div class="avatar-corner tr"></div>
+            <div class="avatar-corner bl"></div>
+            <div class="avatar-corner br"></div>
+          </div>
+          <div class="avatar-info">
+            <div class="av-name">MALLIKARJUN G.K.</div>
+            <div class="av-role">// Network Security Engineer</div>
+            <div class="av-badge">SYSTEM ONLINE</div>
+          </div>
+        </div>
+
+        <!-- Terminal log -->
+        <div class="sp-terminal" id="termLog"></div>
+
+        <!-- Threat meters -->
+        <div class="threat-meters">
+          <div class="threat-row">
+            <div class="threat-label">FIREWALL</div>
+            <div class="threat-bar"><div class="threat-fill green" style="--w:95%"></div></div>
+            <div class="threat-val">95%</div>
+          </div>
+          <div class="threat-row">
+            <div class="threat-label">CLOUD SEC</div>
+            <div class="threat-bar"><div class="threat-fill cyan" style="--w:88%"></div></div>
+            <div class="threat-val">88%</div>
+          </div>
+          <div class="threat-row">
+            <div class="threat-label">AUTOMATION</div>
+            <div class="threat-bar"><div class="threat-fill cyan" style="--w:82%"></div></div>
+            <div class="threat-val">82%</div>
+          </div>
+          <div class="threat-row">
+            <div class="threat-label">ROUTING</div>
+            <div class="threat-bar"><div class="threat-fill green" style="--w:90%"></div></div>
+            <div class="threat-val">90%</div>
+          </div>
+          <div class="threat-row">
+            <div class="threat-label">SD-WAN</div>
+            <div class="threat-bar"><div class="threat-fill amber" style="--w:85%"></div></div>
+            <div class="threat-val">85%</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="divider"></div>
+
+<!-- ████████████ ABOUT ████████████ -->
+<section id="about-section">
+  <div class="section-wrap">
+    <div class="section-tag">ABOUT</div>
+    <h2 class="section-h">Defending <span class="hl">Networks</span><br>One Packet at a Time</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start">
+      <div class="reveal">
+        <p style="font-size:1rem;color:var(--text2);line-height:1.9;margin-bottom:1.2rem;font-weight:300">
+          I'm a <span style="color:var(--amber);font-weight:500">Network Security Engineer with 5+ years</span> of enterprise experience. From hardening firewall policies at Ally Financial to securing cloud-native infrastructure at UHH, I operate at the intersection of networking and security.
+        </p>
+        <p style="font-size:1rem;color:var(--text2);line-height:1.9;margin-bottom:1.2rem;font-weight:300">
+          My toolbox spans <span style="color:var(--cyan)">Palo Alto, Fortinet, Cisco Firepower, Checkpoint</span> and full-stack cloud security on AWS and Azure. I've led migrations, implemented Zero Trust frameworks, and automated workflows with Python and Ansible.
+        </p>
+        <p style="font-size:1rem;color:var(--text2);line-height:1.9;font-weight:300">
+          Master's in <span style="color:var(--green)">Cyber Security from Saint Louis University</span> — bridging academic depth with hands-on production experience.
+        </p>
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:0.72rem;color:var(--text2)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            mallikarjun17x@gmail.com
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:0.72rem;color:var(--text2)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/><path d="M14 2a8 8 0 0 1 8 8"/><path d="M14 6a4 4 0 0 1 4 4"/></svg>
+            314-297-8956
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:0.72rem;color:var(--text2)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Los Angeles, CA
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem" class="reveal">
+        <!-- Animated security badges -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div style="background:var(--panel);border:0.5px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;transition:border-color 0.2s" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-family:var(--head);font-size:2rem;color:var(--cyan);text-shadow:0 0 15px var(--cyan);margin-bottom:4px">PA</div>
+            <div style="font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:0.1em">PALO ALTO<br>NGFW</div>
+          </div>
+          <div style="background:var(--panel);border:0.5px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;transition:border-color 0.2s" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-family:var(--head);font-size:2rem;color:var(--green);text-shadow:0 0 15px var(--green);margin-bottom:4px">FG</div>
+            <div style="font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:0.1em">FORTINET<br>FORTIGATE</div>
+          </div>
+          <div style="background:var(--panel);border:0.5px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;transition:border-color 0.2s" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-family:var(--head);font-size:2rem;color:var(--amber);text-shadow:0 0 15px var(--amber);margin-bottom:4px">AWS</div>
+            <div style="font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:0.1em">CLOUD<br>SECURITY</div>
+          </div>
+          <div style="background:var(--panel);border:0.5px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;transition:border-color 0.2s" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-family:var(--head);font-size:2rem;color:var(--cyan);text-shadow:0 0 15px var(--cyan);margin-bottom:4px">ZT</div>
+            <div style="font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:0.1em">ZERO TRUST<br>ZTNA</div>
+          </div>
+        </div>
+        <!-- Animated code block -->
+        <div style="background:rgba(0,0,0,0.5);border:0.5px solid var(--border);border-radius:8px;padding:1rem;font-family:var(--mono);font-size:0.65rem;line-height:1.8">
+          <div style="color:var(--text3);margin-bottom:6px"># security_profile.py</div>
+          <div><span style="color:var(--amber)">name</span> = <span style="color:var(--green)">"Mallikarjun G. Kandhada"</span></div>
+          <div><span style="color:var(--amber)">role</span> = <span style="color:var(--green)">"Network Security Engineer"</span></div>
+          <div><span style="color:var(--amber)">exp</span> = <span style="color:var(--cyan)">5</span> <span style="color:var(--text3)"># years</span></div>
+          <div><span style="color:var(--amber)">clearance</span> = <span style="color:var(--green)">"Enterprise"</span></div>
+          <div><span style="color:var(--amber)">status</span> = <span style="color:var(--green)">"<span id="statusBlink">ACTIVE</span>"</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████████ SKILLS ████████████ -->
+<div id="skills-section">
+  <div class="section-wrap">
+    <div class="section-tag">EXPERTISE</div>
+    <h2 class="section-h">Technical <span class="hl">Arsenal</span></h2>
+  </div>
+  <div class="skills-hex-grid reveal">
+    <div class="skill-hex">
+      <div class="sh-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="sh-cat">Firewalls & NGFW</div>
+      <div class="sh-tags">
+        <span class="stag">Palo Alto PA-7000</span><span class="stag">PA-5000/3000</span>
+        <span class="stag">Fortinet FortiGate</span><span class="stag">FortiManager</span>
+        <span class="stag">Cisco Firepower FTD</span><span class="stag">Cisco ASA 5500-X</span>
+        <span class="stag">Checkpoint R77/R80</span><span class="stag">WildFire Sandbox</span>
+      </div>
+    </div>
+    <div class="skill-hex">
+      <div class="sh-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="sh-cat">Cloud Security</div>
+      <div class="sh-tags">
+        <span class="stag">AWS EC2 / VPC</span><span class="stag">IAM / S3</span>
+        <span class="stag">CloudFront</span><span class="stag">Route 53</span>
+        <span class="stag">CloudFormation</span><span class="stag">Azure NSGs</span>
+        <span class="stag">Azure Firewall</span><span class="stag">ExpressRoute</span>
+      </div>
+    </div>
+    <div class="skill-hex">
+      <div class="sh-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="sh-cat">Routing & WAN</div>
+      <div class="sh-tags">
+        <span class="stag">BGP / OSPF</span><span class="stag">MPLS L3-VPN</span>
+        <span class="stag">Viptela SD-WAN</span><span class="stag">Meraki SD-WAN</span>
+        <span class="stag">Cisco ACI</span><span class="stag">VRF-Lite</span>
+        <span class="stag">HSRP / VRRP</span><span class="stag">Route Maps</span>
+      </div>
+    </div>
+    <div class="skill-hex">
+      <div class="sh-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+      <div class="sh-cat">Data Center</div>
+      <div class="sh-tags">
+        <span class="stag">Cisco Nexus 9K/7K/5K</span><span class="stag">Arista 7050SX3</span>
+        <span class="stag">Juniper EX Series</span><span class="stag">F5 BIG-IP LTM/GTM</span>
+        <span class="stag">SSL Offloading</span><span class="stag">VLANs / STP</span>
+        <span class="stag">EtherChannel</span><span class="stag">802.1Q Trunking</span>
+      </div>
+    </div>
+    <div class="skill-hex">
+      <div class="sh-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="sh-cat">Monitoring</div>
+      <div class="sh-tags">
+        <span class="stag">SolarWinds</span><span class="stag">PRTG</span>
+        <span class="stag">Nagios</span><span class="stag">Wireshark</span>
+        <span class="stag">Splunk Phantom</span><span class="stag">NetFlow / IPFIX</span>
+        <span class="stag">DNA Assurance</span><span class="stag">FortiAnalyzer</span>
+      </div>
+    </div>
+    <div class="skill-hex">
+      <div class="sh-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <div class="sh-cat">Automation & Tools</div>
+      <div class="sh-tags">
+        <span class="stag">Python</span><span class="stag">Ansible</span>
+        <span class="stag">Terraform</span><span class="stag">REST APIs</span>
+        <span class="stag">Infoblox DDI</span><span class="stag">Cisco ISE</span>
+        <span class="stag">Cisco IOS / NX-OS</span><span class="stag">IOS-XR</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████ EXPERIENCE ████████████ -->
+<section id="exp-section">
+  <div class="section-wrap">
+    <div class="section-tag">CAREER</div>
+    <h2 class="section-h">Professional <span class="hl">Experience</span></h2>
+    <div class="exp-timeline">
+
+      <div class="exp-node">
+        <div class="exp-card">
+          <div class="exp-card-top" onclick="toggleExpNew(this)">
+            <div>
+              <div class="exp-role">Network Security Engineer</div>
+              <div class="exp-company">// UHH · Los Angeles, CA</div>
+            </div>
+            <div style="text-align:right">
+              <div class="exp-badge">Dec 2024 – Present</div>
+              <div class="exp-expand" style="margin-top:8px">[ EXPAND + ]</div>
+            </div>
+          </div>
+          <div class="exp-details open">
+            <ul>
+              <li>Managed Cisco Firepower 2100 and 4100 series for IPS, malware protection, and advanced traffic filtering at enterprise scale.</li>
+              <li>Configured PAN-PA-7000-100G-NPC-A modules securing high-bandwidth environments with full threat visibility.</li>
+              <li>Migrated legacy on-prem WAF appliances to Cloudflare WAF, eliminating hardware overhead and improving global scalability.</li>
+              <li>Configured OSPF, BGP, MPLS L3-VPNs with route maps, community tagging, AS-path filtering, MED, and local-preference.</li>
+              <li>Implemented Cisco ACI L4–L7 service chaining for dynamic firewall insertion and application-aware routing.</li>
+              <li>Managed AWS VPCs, NACLs, Security Groups; automated infra with Terraform; built Python scripts for threat detection.</li>
+              <li>Built HSRP, VLAN trunking (802.1q), and EtherChannels on Catalyst 9300 for LAN redundancy and optimized path selection.</li>
+              <li>Deployed F5 rSeries reverse proxy in DMZ with WAF policies applied to all inbound web traffic.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-node">
+        <div class="exp-card">
+          <div class="exp-card-top" onclick="toggleExpNew(this)">
+            <div>
+              <div class="exp-role">Jr. Network Engineer</div>
+              <div class="exp-company">// Ally Financial · Atlanta, GA</div>
+            </div>
+            <div style="text-align:right">
+              <div class="exp-badge">Sep 2023 – Nov 2024</div>
+              <div class="exp-expand" style="margin-top:8px">[ EXPAND + ]</div>
+            </div>
+          </div>
+          <div class="exp-details">
+            <ul>
+              <li>Configured Palo Alto PA-7000 with IPS, antivirus, anti-spyware and WildFire sandbox-based malware analysis.</li>
+              <li>Enforced Zero Trust Network Access (ZTNA) using PA-3440/PA-3260 — verified users and endpoints before granting access.</li>
+              <li>Tuned FortiGate 1000/1800F/3000F: session tables, hardware acceleration, and UTM packet inspection settings.</li>
+              <li>Designed and deployed Meraki SD-WAN, achieving 30% application performance improvement through intelligent traffic steering.</li>
+              <li>Maintained BGP/MPLS core across 17 PoPs via Fiber, E1, E3, STM-1, and GigE links nationally and internationally.</li>
+              <li>Automated firewall provisioning with Ansible; developed Python scripts for API integrations and workflow automation.</li>
+              <li>Deployed DNSSEC via Infoblox to defend against DNS spoofing and cache poisoning attacks across the enterprise.</li>
+              <li>Developed incident response playbooks in Splunk Phantom for faster structured security alert responses.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-node">
+        <div class="exp-card">
+          <div class="exp-card-top" onclick="toggleExpNew(this)">
+            <div>
+              <div class="exp-role">Network Administrator</div>
+              <div class="exp-company">// Sulzer · India</div>
+            </div>
+            <div style="text-align:right">
+              <div class="exp-badge">Jul 2020 – Jul 2023</div>
+              <div class="exp-expand" style="margin-top:8px">[ EXPAND + ]</div>
+            </div>
+          </div>
+          <div class="exp-details">
+            <ul>
+              <li>Managed Check Point R-series firewalls — hotfixes, patch management, software upgrades, and Remote Access VPN configuration.</li>
+              <li>Deployed Cisco ASA 5500-X (5506-X, 5508-X) for perimeter security; configured IPsec VPN tunnels for branch connectivity.</li>
+              <li>Led full migration from Cisco ISR routers to Viptela SD-WAN for improved resilience and optimized traffic flow.</li>
+              <li>Configured DirectFlow on Arista 7050SX3 for traffic offloading, DPI, and dynamic security policy enforcement.</li>
+              <li>Managed F5 BIG-IP LTM: SSL termination, persistence, digital certificates, SNATs, and high availability.</li>
+              <li>Implemented OSPF/BGP routing, VLANs, STP/RSTP, EtherChannel, HSRP/VRRP, and conducted IOS upgrades enterprise-wide.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████████████ PROJECTS ████████████ -->
+<section id="proj-section" style="background:var(--deep);padding:0">
+  <div class="section-wrap">
+    <div class="section-tag">IMPACT</div>
+    <h2 class="section-h">Key <span class="hl">Projects</span></h2>
+  </div>
+  <div class="proj-grid reveal">
+    <div class="proj-tile">
+      <div class="proj-n">01</div>
+      <div class="proj-badge">Cloud Migration</div>
+      <div class="proj-title">On-Prem WAF → Cloudflare</div>
+      <div class="proj-desc">Full migration of legacy WAF appliances to Cloudflare WAF — eliminating hardware maintenance, enabling global scalability and DDoS mitigation.</div>
+    </div>
+    <div class="proj-tile">
+      <div class="proj-n">02</div>
+      <div class="proj-badge">SD-WAN</div>
+      <div class="proj-title">Meraki SD-WAN Deployment</div>
+      <div class="proj-desc">Designed and deployed Meraki SD-WAN at Ally Financial. 30% performance improvement via intelligent real-time traffic steering.</div>
+    </div>
+    <div class="proj-tile">
+      <div class="proj-n">03</div>
+      <div class="proj-badge">Zero Trust</div>
+      <div class="proj-title">ZTNA Implementation</div>
+      <div class="proj-desc">ZTNA using Palo Alto PA-3440/PA-3260 with WildFire threat intelligence for dynamic sandboxing and zero-day exploit blocking.</div>
+    </div>
+    <div class="proj-tile">
+      <div class="proj-n">04</div>
+      <div class="proj-badge">Automation</div>
+      <div class="proj-title">Firewall Auto-Provisioning</div>
+      <div class="proj-desc">Ansible playbooks + Python scripts to automate firewall provisioning, log parsing, and threat detection — slashing deployment time.</div>
+    </div>
+    <div class="proj-tile">
+      <div class="proj-n">05</div>
+      <div class="proj-badge">SDN / ACI</div>
+      <div class="proj-title">Cisco ACI Fabric Migration</div>
+      <div class="proj-desc">Migrated to Cisco ACI with L4–L7 service chaining, dynamic firewall insertion, application-aware routing and Barracuda WAF integration.</div>
+    </div>
+    <div class="proj-tile">
+      <div class="proj-n">06</div>
+      <div class="proj-badge">Viptela</div>
+      <div class="proj-title">ISR → Viptela SD-WAN</div>
+      <div class="proj-desc">Led full ISR-to-Viptela migration using vManage and vSmart controllers, dynamically routing traffic on real-time latency and jitter metrics.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████████ CERTS ████████████ -->
+<section style="padding:5rem 0;max-width:100%">
+  <div class="section-wrap">
+    <div class="section-tag">CREDENTIALS</div>
+    <h2 class="section-h">Education & <span class="hl">Certifications</span></h2>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-logo"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="cert-name">M.S. CYBER SECURITY</div>
+        <div class="cert-org">Saint Louis University, MO</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="cert-name">B.S. COMPUTER SCIENCE</div>
+        <div class="cert-org">Osmania University, India</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="cert-name">CCNA</div>
+        <div class="cert-org">Cisco Certified Network Associate</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="cert-name">COMPTIA SECURITY+</div>
+        <div class="cert-org">CompTIA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████████ CONTACT ████████████ -->
+<div id="contact-section">
+  <div class="contact-h">LET'S <span class="hl">CONNECT</span></div>
+  <div class="contact-sub">// OPEN FOR OPPORTUNITIES · COLLABORATIONS · NETWORK SECURITY ROLES</div>
+  <div class="contact-links">
+    <a href="mailto:mallikarjun17x@gmail.com" class="clink">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      mallikarjun17x@gmail.com
+    </a>
+    <a href="tel:3142978956" class="clink">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.33A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6"/></svg>
+      314-297-8956
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="clink">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MK.SEC</div>
+  <div class="footer-txt">© 2025 MALLIKARJUN GOUD KANDHADA · NETWORK SECURITY ENGINEER · LA, CA</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+// ── PARTICLES ──
+const pCont = document.getElementById('particles');
+for(let i=0;i<40;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const x = Math.random()*100;
+  p.style.cssText = `left:${x}%;--sx:${(Math.random()-0.5)*40}px;--ex:${(Math.random()-0.5)*40}px;--dur:${8+Math.random()*15}s;--delay:${Math.random()*10}s`;
+  pCont.appendChild(p);
+}
+
+// ── PRELOADER ──
+const statuses = [
+  '// Establishing secure connection...',
+  '// Loading firewall profiles...',
+  '// Authenticating credentials...',
+  '// Scanning network topology...',
+  '// Initializing threat detection...',
+  '// Configuring BGP sessions...',
+  '// Mounting cloud security modules...',
+  '// Zero Trust policy enforcement...',
+  '// ACCESS GRANTED ✓'
+];
+const fill = document.getElementById('pFill');
+const pct = document.getElementById('pct');
+const plStatus = document.getElementById('plStatus');
+let progress = 0;
+let si = 0;
+const interval = setInterval(() => {
+  progress += Math.random() * 4 + 1;
+  if(progress > 100) progress = 100;
+  fill.style.width = progress + '%';
+  pct.textContent = Math.floor(progress) + '%';
+  const idx = Math.floor((progress/100) * (statuses.length-1));
+  if(idx !== si){ si = idx; plStatus.textContent = statuses[si]; }
+  if(progress >= 100){
+    clearInterval(interval);
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('done');
+      document.getElementById('mainNav').style.cssText = 'opacity:1;transition:opacity 0.5s ease';
+      document.getElementById('hero').style.cssText = 'opacity:1;transition:opacity 0.5s 0.3s ease';
+      startTyping();
+      startTerminal();
+    }, 600);
+  }
+}, 60);
+
+// ── TYPING EFFECT ──
+const phrases = [
+  'Securing enterprise networks since 2020.',
+  'Palo Alto · Fortinet · Cisco Firepower expert.',
+  'Zero Trust architect. Cloud security specialist.',
+  'Automating security with Python & Ansible.',
+  'BGP, MPLS, SD-WAN — full stack network engineer.'
+];
+let pi = 0, ci = 0, deleting = false;
+function startTyping(){
+  const el = document.getElementById('typeText');
+  function type(){
+    const phrase = phrases[pi];
+    if(!deleting){ el.textContent = phrase.slice(0,++ci); if(ci===phrase.length){ deleting=true; setTimeout(type,2000); return; } }
+    else { el.textContent = phrase.slice(0,--ci); if(ci===0){ deleting=false; pi=(pi+1)%phrases.length; } }
+    setTimeout(type, deleting ? 40 : 70);
+  }
+  type();
+}
+
+// ── TERMINAL LOG ──
+const termLines = [
+  {c:'cyan',k:'[SYS]',v:'Firewall policies loaded — 847 rules active'},
+  {c:'green',k:'[OK] ',v:'Palo Alto PA-7000 — CONNECTED'},
+  {c:'green',k:'[OK] ',v:'FortiGate cluster — HA ACTIVE'},
+  {c:'amber',k:'[INF]',v:'BGP sessions: 17 PoPs established'},
+  {c:'cyan',k:'[SYS]',v:'SD-WAN vManage — traffic steering ON'},
+  {c:'green',k:'[OK] ',v:'Zero Trust policy enforced — all endpoints verified'},
+  {c:'amber',k:'[INF]',v:'Cloudflare WAF — 0 threats blocked (last 1h)'},
+  {c:'cyan',k:'[SYS]',v:'Ansible playbook deployed — 0 drift detected'},
+];
+function startTerminal(){
+  const log = document.getElementById('termLog');
+  if(!log) return;
+  log.innerHTML='';
+  termLines.forEach((l,i)=>{
+    setTimeout(()=>{
+      const div=document.createElement('div');
+      div.className=`term-line ${l.c}`;
+      div.style.animationDelay='0s';
+      div.innerHTML=`<span class="term-prompt">$</span><span class="term-key">${l.k}</span><span class="term-val"> ${l.v}</span>`;
+      log.appendChild(div);
+      log.scrollTop=log.scrollHeight;
+    },i*400);
+  });
+}
+
+// ── STATUS BLINK ──
+setInterval(()=>{
+  const el=document.getElementById('statusBlink');
+  if(el) el.textContent = el.textContent==='ACTIVE'?'ACTIVE ▌':'ACTIVE';
+},600);
+
+// ── EXPERIENCE TOGGLE ──
+function toggleExpNew(header){
+  const card = header.closest('.exp-card');
+  const details = card.querySelector('.exp-details');
+  const expandBtn = header.querySelector('.exp-expand');
+  const isOpen = details.classList.contains('open');
+  document.querySelectorAll('.exp-details').forEach(d=>{d.classList.remove('open')});
+  document.querySelectorAll('.exp-expand').forEach(b=>{b.textContent='[ EXPAND + ]'});
+  if(!isOpen){
+    details.classList.add('open');
+    if(expandBtn) expandBtn.textContent='[ COLLAPSE − ]';
+  }
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.exp-node').forEach(el=>observer.observe(el));
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('section,[id$="-section"]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur2='';
+  sections.forEach(s=>{
+    if(window.scrollY >= s.offsetTop-200) cur2='#'+s.id;
+  });
+  navLinks.forEach(a=>{
+    a.style.color = a.getAttribute('href')===cur2 ? 'var(--cyan)':'';
+  });
+});
+</script>
+</body>
+</html>
